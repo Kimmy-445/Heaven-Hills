@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haven Homes | Real Estate</title>
+    <link rel="stylesheet" href="bootstrap-5.2.3-dist/css/bootstrap.css">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f8f6f1;
+        color: #333;
+    }
+
+    nav {
+        background-color: white;
+        padding: 18px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    nav h2 {
+        color: #214638;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #333;
+        margin-left: 20px;
+    }
+
+    .hero {
+        background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c");
+        background-size: cover;
+        background-position: center;
+        padding: 120px 7%;
+        color: white;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        max-width: 550px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .hero a {
+        display: inline-block;
+        background-color: #c5aa7a;
+        color: white;
+        text-decoration: none;
+        padding: 13px 25px;
+        margin-top: 15px;
+        border-radius: 4px;
+    }
+
+    .search {
+        background-color: white;
+        width: 85%;
+        max-width: 1000px;
+        margin: -35px auto 40px;
+        padding: 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-radius: 6px;
+        box-shadow: 0 3px 12px #ddd;
+    }
+
+    .search input, .search select {
+        flex: 1;
+        min-width: 150px;
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    button {
+        background-color: #214638;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    section {
+        padding: 45px 7%;
+    }
+
+    .heading {
+        margin-bottom: 30px;
+    }
+
+    .heading h2 {
+        color: #214638;
+        font-size: 28px;
+    }
+
+    .heading p {
+        color: #777;
+    }
+
+    .categories, .properties, .steps, .reviews {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .category, .property, .step, .review {
+        background-color: white;
+        flex: 1 1 220px;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .category {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .category h3 {
+        color: #214638;
+    }
+
+    .category a {
+        color: #a18453;
+        text-decoration: none;
+    }
+
+    .property img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .property-info {
+        padding: 18px;
+    }
+
+    .property-info h3 {
+        color: #214638;
+    }
+
+    .price {
+        color: #a18453;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .property-info a {
+        display: inline-block;
+        background-color: #214638;
+        color: white;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 4px;
+        margin-top: 8px;
+    }
+
+    .about {
+        background-color: #eae4d7;
+        text-align: center;
+    }
+
+    .about p {
+        max-width: 750px;
+        margin: 15px auto;
+        line-height: 1.7;
+    }
+
+    .step {
+        padding: 20px;
+    }
+
+    .step h2 {
+        color: #a18453;
+    }
+
+    .review {
+        padding: 22px;
+    }
+
+    .contact {
+        background-color: #214638;
+        color: white;
+        text-align: center;
+    }
+
+    .contact h2 {
+        color: #e4c995;
+    }
+
+    .contact a {
+        display: inline-block;
+        background-color: #c5aa7a;
+        color: white;
+        text-decoration: none;
+        padding: 12px 25px;
+        margin-top: 15px;
+        border-radius: 4px;
+    }
+
+.footer {
+    background-color: #193c32;
+    color: white;
+    padding: 50px 7% 15px;
+  }
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer-box {
+    flex: 1 1 180px;
+}
+
+.footer-box h2 {
+    color: #d7c39e;
+    font-size: 23px;
+}
+
+.footer-box h3 {
+    color: #d7c39e;
+    margin-bottom: 20px;
+}
+
+.footer-box p {
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.footer-box a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    margin-bottom: 13px;
+}
+
+.footer-box a:hover {
+    color: #d7c39e;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 20px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.footer-bottom a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+@media(max-width: 600px) {
+
+    .footer {
+        padding: 35px 6% 15px;
+    }
+
+    .footer-container {
+        gap: 20px;
+    }
+
+    .newsletter {
+        display: block;
+    }
+
+    .newsletter input {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+
+    .newsletter button {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}    
+
+/* From Uiverse.io by AqFox */ 
+.spinner {
+ position: relative;
+ width: 16px;
+ height: 16px;
+}
+
+.spinner div {
+ width: 100%;
+ height: 100%;
+ background-color: white;
+ border-radius: 50%;
+ animation: spinner-4t3wzl 1.25s infinite backwards;
+}
+
+.spinner div:nth-child(1) {
+ animation-delay: 0.15s;
+ background-color: white,;
+}
+
+.spinner div:nth-child(2) {
+ animation-delay: 0.3s;
+ background-color: white;
+}
+
+.spinner div:nth-child(3) {
+ animation-delay: 0.45s;
+ background-color:  white;
+}
+
+.spinner div:nth-child(4) {
+ animation-delay: 0.6s;
+ background-color:  white;
+}
+
+.spinner div:nth-child(5) {
+ animation-delay: 0.75s;
+ background-color:  white;
+}
+
+@keyframes spinner-4t3wzl {
+ 0% {
+  transform: rotate(0deg) translateY(-200%);
+ }
+
+ 60%, 100% {
+  transform: rotate(360deg) translateY(-200%);
+ }
+}
+</style>
+</head>
+
+<body>
+
+ <div style="background-color: rgb(1, 39, 1); width: 100%; height: 100vh; display: flex; justify-content: center; align-items: center; z-index: 1; position: fixed; top: 0; left: 0; color: #e8b9ce;" id="preloader">
+    <div class="spinner">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+  </div>
+
+    <nav>
+        <h2>HAVEN HOMES</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <div class="hero" id="home">
+
+        <h1>Find A Place You'll Love To Call Home</h1>
+
+        <p>
+            Discover beautiful homes, modern apartments
+            and properties in your preferred location.
+        </p>
+
+        <a href="#properties">Explore Properties</a>
+
+    </div>
+
+    <div class="search">
+
+        <select id="propertyType">
+            <option value="">Property Type</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Land">Land</option>
+        </select>
+
+        <input type="text" id="location"
+        placeholder="Enter preferred location">
+
+        <select id="bedrooms">
+            <option value="">Bedrooms</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+            <option value="4">4 Bedrooms</option>
+            <option value="5">5 Bedrooms</option>
+        </select>
+
+        <button onclick="searchHomes()">Search</button>
+
+    </div>
+
+
+
+
+    <div class="container">
+
+        <div class="heading">
+            <h2>Find Your Perfect Property</h2>
+            <p>Explore our different property categories.</p>
+        </div>
+
+        <div class="categories">
+
+            <div class="category">
+                <h3>Houses</h3>
+                <p>Find comfortable family homes in great locations.</p>
+                <a href="#properties">Explore Houses →</a>
+            </div>
+
+            <div class="category">
+                <h3>Apartments</h3>
+                <p>Discover modern apartments designed for easy living.</p>
+                <a href="#properties">Explore Apartments →</a>
+            </div>
+
+            <div class="category">
+                <h3>Land</h3>
+                <p>Explore available land for your future plans.</p>
+                <a href="#properties">Explore Land →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="container mt-5" id="properties">
+
+        <div class="heading">
+            <h2>Featured Properties</h2>
+            <p>Explore some of our selected properties.</p>
+        </div>
+
+        <div class="properties">
+
+            <div class="property">
+
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9">
+
+                <div class="property-info">
+
+                    <p>LEKKI, LAGOS</p>
+
+                    <h3>Modern Detached Duplex</h3>
+
+                    <p class="price">₦85,000,000</p>
+
+                    <p>4 Bedrooms | 5 Bathrooms</p>
+
+                    <a href="#contact">Make Enquiry</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="property"
+            data-type="Apartment" data-location="abuja"
+            data-bedrooms="3">
+
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+
+                <div class="property-info">
+
+                    <p>WUSE 2, ABUJA</p>
+
+                    <h3>Modern Luxury Apartment</h3>
+
+                    <p class="price">₦45,000,000</p>
+
+                    <p>3 Bedrooms | 3 Bathrooms</p>
+
+                    <a href="#contact">Make Enquiry</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="property"
+            data-type="House" data-location="ibadan"
+            data-bedrooms="5">
+
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea">
+
+                <div class="property-info">
+
+                    <p>IBADAN, OYO STATE</p>
+
+                    <h3>Contemporary Family Home</h3>
+
+                    <p class="price">₦55,000,000</p>
+
+                    <p>5 Bedrooms | 4 Bathrooms</p>
+
+                    <a href="#contact">Make Enquiry</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        
+
+    </div>
+
+
+    
+
+    <div class="container" class="about" id="about">
+
+       <div style="text-align: center; justify-content: center; margin-top: 8%; margin-bottom: 15%;">
+         <h2>Welcome To Haven Homes</h2>
+
+        <p>
+            At Haven Homes, we believe that finding the right
+            property should be a simple and enjoyable experience.
+            We bring together beautiful residential properties
+            and helpful information to make your search easier.
+        </p>
+
+        <p>
+            Whether you are looking for a family home,
+            a modern apartment or land, we are here to help
+            you explore your options.
+        </p>
+
+       </div>
+    </div>
+
+
+    
+
+    <div class="container">
+
+        <div class="heading">
+            <h2 style="margin-top: 3%;">Why Choose Haven Homes?</h2>
+            <p>Making your property search easier and more convenient.</p>
+        </div>
+
+        <div class="categories">
+
+            <div class="category">
+                <h3>Verified Information</h3>
+                <p>
+                    We aim to provide clear property details
+                    and reliable listing information.
+                </p>
+            </div>
+
+            <div class="category">
+                <h3>Flexible Payment</h3>
+                <p>
+                    Explore available payment arrangements
+                    and options for selected properties.
+                </p>
+            </div>
+
+            <div class="category">
+                <h3>Trusted Assistance</h3>
+                <p>
+                    Get helpful guidance throughout
+                    your property search.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <div class="container">
+
+        <div class="heading">
+            <h2 style="margin-top: 5%;">How It Works</h2>
+            <p>Your journey to finding a home starts here.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <h2>01</h2>
+                <h3>Explore</h3>
+                <p>Browse our available properties.</p>
+            </div>
+
+            <div class="step">
+                <h2>02</h2>
+                <h3>Make Enquiries</h3>
+                <p>Tell us what kind of property you need.</p>
+            </div>
+
+            <div class="step">
+                <h2>03</h2>
+                <h3>Inspection</h3>
+                <p>Arrange a visit to your preferred property.</p>
+            </div>
+
+            <div class="step">
+                <h2>04</h2>
+                <h3>Find Your Home</h3>
+                <p>Take the next step towards your new home.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+    <div class="container">
+
+        <div class="heading">
+            <h2 class="mt-5">What Our Clients Say</h2>
+            <p>Experiences from people who have explored our properties.</p>
+        </div>
+
+        <div class="reviews pb-5">
+
+            <div class="review">
+                <p>
+                    "The process was simple and I received
+                    helpful information about the property."
+                </p>
+                <h4>Happy Customer</h4>
+            </div>
+
+            <div class="review">
+                <p>
+                    "I enjoyed exploring the different properties
+                    and finding one that suited my needs."
+                </p>
+                <h4>Satisfied Client</h4>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+    <section class="contact" id="contact">
+
+        <h2>Looking For Your Next Home?</h2>
+
+        <p>
+            Let us help you find a property
+            that matches your needs.
+        </p>
+
+        <a href="mailto:info@havenhomes.example">
+            Contact Us
+        </a>
+
+    </section>
+
+
+   
+
+<div class="footer">
+
+    <div class="footer-container">
+
+        <!-- BRAND INFORMATION -->
+
+        <div class="footer-box">
+
+            <h2>HAVEN HOMES</h2>
+
+            <p>
+                Helping you discover beautiful homes
+                and find the perfect place to call home.
+                Your comfort is our priority.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+
+    
+
+        <div class="footer-box">
+
+            <h3>Our Properties</h3>
+
+            <a href="properties.html">Houses</a>
+            <a href="properties.html">Apartments</a>
+            <a href="properties.html">Lands</a>
+            <a href="properties.html">Luxury Homes</a>
+
+        </div>
+
+
+        
+
+        <div class="footer-box">
+
+            <h3>Get In Touch</h3>
+
+            <p> Abuja, Nigeria</p>
+
+            <p> +234 800 000 0000</p>
+
+            <p>✉ info@havenhomes.com</p>
+
+            <p>Monday - Saturday</p>
+
+        </div>
+
+    </div>
+
+
+
+
+  
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 Haven Homes. All Rights Reserved.</p>
+
+        <div>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+  setTimeout(function(){
+    document.getElementById("preloader").style.display="none"
+  },5000)
+</script>
+</body>
+</html>
